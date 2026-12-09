@@ -1,0 +1,354 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 12px;
+  font-family: Arial, sans-serif;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 290px;
+  background: #fff;
+  padding: 13px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+h1 {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #202020;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+  font-size: 8px;
+}
+
+.players,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.player {
+  color: #777;
+  font-weight: 600;
+}
+
+.player.active {
+  color: #209c59;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+}
+
+.red-dot,
+.blue-dot {
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.red-dot {
+  background: #e84b55;
+}
+
+.blue-dot {
+  background: #299bd8;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 1px;
+  background: #e6e9ed;
+  border: 1px solid #e6e9ed;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  background: #fff;
+  position: relative;
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cell-number {
+  font-size: 6px;
+  font-weight: 600;
+  color: #454545;
+}
+
+.ladder,
+.snake {
+  font-size: 6px;
+  padding: 1px 2px;
+  border-radius: 2px;
+  width: fit-content;
+  line-height: 1.2;
+}
+
+.ladder {
+  color: #16854a;
+  background: #e8f7ed;
+}
+
+.snake {
+  color: #d94b50;
+  background: #fff0f0;
+}
+
+.tokens {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  display: flex;
+  gap: 2px;
+}
+
+.token {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 5px;
+  font-weight: bold;
+}
+
+.player-one {
+  background: #e84b55;
+}
+
+.player-two {
+  background: #299bd8;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.controls button {
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.roll-btn {
+  background: #2862dc;
+  color: white;
+  font-weight: 700;
+}
+
+.reset-btn {
+  background: white;
+  color: #333;
+}
+
+.rules {
+  text-align: center;
+  font-size: 6px;
+  color: #888;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+.turn-badge {
+  background: #e84b55;
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 8px;
+  font-weight: bold;
+}
+
+/* Disabled dice button */
+.roll-btn:disabled {
+  background: #9bb1e9;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Winner message */
+.winner-message {
+  text-align: center;
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 5px;
+  background: #e8f7ed;
+  color: #16854a;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Game status */
+.game-status {
+  text-align: center;
+  font-size: 9px;
+  color: #555;
+  margin-top: 10px;
+  min-height: 14px;
+}
+
+
+/* Turn information */
+.turn-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+  font-size: 8px;
+  color: #777;
+}
+
+.dice-result {
+  margin-left: auto;
+  font-weight: 600;
+  color: #555;
+}
+
+/* Active player */
+.player.active {
+  color: #209c59;
+  font-weight: 700;
+}
+
+/* Disabled dice button */
+.roll-btn:disabled {
+  background: #a9bce9;
+  color: white;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* Game status message */
+.game-status {
+  text-align: center;
+  font-size: 8px;
+  line-height: 1.5;
+  color: #666;
+  margin-top: 10px;
+  min-height: 15px;
+}
+
+/* Winner and loser message */
+.winner-message {
+  background: #eaf7ee;
+  border: 1px solid #ccebd5;
+  color: #16854a;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.winner-message h2 {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.winner-message p {
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+/* Button hover effects */
+.roll-btn:not(:disabled):hover {
+  background: #174fbd;
+}
+
+.reset-btn:hover {
+  background: #f1f2f5;
+}
+
+/* Smooth visual appearance */
+.game-container {
+  transition: box-shadow 0.2s ease;
+}
+
+.game-container:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
+}
+
+/* Clear board cells */
+.cell {
+  transition: background 0.15s ease;
+}
+
+.cell:hover {
+  background: #f8faff;
+}
+
+/* Better player tokens */
+.token {
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Better button interaction */
+.controls button {
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.controls button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Small screen adjustments */
+@media (max-width: 350px) {
+  .game-container {
+    padding: 9px;
+  }
+
+  .players,
+  .legend {
+    gap: 4px;
+  }
+}
+
+/* Better mobile layout */
+@media (max-width: 360px) {
+  .game-container {
+    max-width: 100%;
+  }
+
+  .game-board {
+    gap: 1px;
+  }
+
+  .cell-number {
+    font-size: 6px;
+  }
+}
